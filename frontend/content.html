@@ -1,0 +1,24 @@
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <link rel="stylesheet" href="frontend/content.css">
+    <title>content</title>
+</head>
+<body>
+    <div class="art">
+        <h1 class="name">{{.Artist.Name}}</h1>
+        <h1 class="members:">Members :</h1>
+
+        <ul>
+            {{range.Artist.Members}}
+            <li>{{.}}</li>
+            {{end}}
+        </ul>
+
+        
+        
+    </div>
+    
+</body>
+</html>
