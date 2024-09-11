@@ -6,19 +6,34 @@
     <title>content</title>
 </head>
 <body>
-    <div class="art">
+
+    <div class="header">
+
         <h1 class="name">{{.Artist.Name}}</h1>
-        <h1 class="members:">Members :</h1>
+    </div>
 
-        <ul>
+    <div class="art">
+
+        <div class="relation">
+            <h1 class="members:">Members :</h1>
+
             {{range.Artist.Members}}
-            <li>{{.}}</li>
+            <p>{{.}}</p>
             {{end}}
-        </ul>
+            
+            
+        </div>
+        
 
-        {{range.Relation.Locations}}
-        <h1>{{.}}</h1>
-        {{end}}
+        <div class="relation">
+            <h1>locations | dates:</h1>
+            {{range $city, $dates := .Relation.Locations}}
+                <h2>{{$city}}:</h2>
+                {{range $dates}}
+                <p>{{.}}</p>
+                {{end}}
+            {{end}}
+        </div>
         
     </div>
     

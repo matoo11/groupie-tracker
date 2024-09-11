@@ -16,11 +16,48 @@ body {
 
 
 .art {
-    background-color: rgb(42, 110, 165); 
-    align-items: center;
+    margin-top: 60px;
+    
+    display: flex;
+    flex-wrap: wrap;
     justify-content: center;
-    max-width: 300px;
-    max-height: 500px;
-    padding: 20px;
-    border-radius: 20px;
+    /* width: 85%;
+    max-width: 1300px;
+    height: 85%; */
+    
+    overflow: auto;
+    margin-bottom: 60px;
+    background-color: rgb(42, 110, 165);
+    border-radius:20px;
+    padding: 15px;
+    box-sizing: border-box;
 }
+
+.header {
+    
+    height: 50px;
+    width: 100%;
+    background-color: white;
+    text-align: center;
+    padding-top: 20px;
+    font-size:medium;
+    
+}
+
+.name {
+    /* margin: 15px; */
+    
+}
+
+
+.relation {
+    margin: 15px;
+    background-color: white;
+    padding: 15px;
+    border-radius: 10px;
+}
+
+.relation:hover {
+    box-shadow: 0 8px 16px rgba(30, 255, 0, 0.5);
+    transform: scale(1.05);
+  }

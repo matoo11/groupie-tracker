@@ -7,7 +7,7 @@ import (
 )
 
 type datas struct {
-	Artist    artist
+	Artist   artist
 	Relation relatio
 }
 
@@ -25,7 +25,6 @@ func Asdf(w http.ResponseWriter, r *http.Request) {
 	tmpl, err := template.ParseFiles("../groupie-tracker/frontend/index.html")
 	if err != nil {
 		fmt.Println("Error parsing template:", err)
-		
 
 		return
 	}
@@ -67,7 +66,7 @@ func Card(w http.ResponseWriter, r *http.Request) {
 		return
 	}
 
-	data := datas{Artist: art[index], Relation: relat[index]  }
+	data := datas{Artist: art[index], Relation: relat[index]}
 
 	err = tmpl.Execute(w, data)
 	if err != nil {

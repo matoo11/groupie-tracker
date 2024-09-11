@@ -12,8 +12,8 @@ import (
 
 // }
 type relatio struct {
-	Id        int      `json: "id"`
-	Locations []string `json: "datesLocations"`
+	Id        int                 `json: "id"`
+	Locations map[string][]string `json:"datesLocations"`
 }
 
 type relation struct {
