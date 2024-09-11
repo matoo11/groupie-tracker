@@ -8,8 +8,7 @@ import (
 
 type datas struct {
 	Artist    artist
-	Locations locations
-	Dates     dates
+	Relation relatio
 }
 
 type errorPage struct {
@@ -23,9 +22,10 @@ func Asdf(w http.ResponseWriter, r *http.Request) {
 	}
 	art := Artist()
 
-	tmpl, err := template.ParseFiles("../1234/frontend/index.html")
+	tmpl, err := template.ParseFiles("../groupie-tracker/frontend/index.html")
 	if err != nil {
 		fmt.Println("Error parsing template:", err)
+		
 
 		return
 	}
@@ -41,8 +41,9 @@ func Asdf(w http.ResponseWriter, r *http.Request) {
 func Card(w http.ResponseWriter, r *http.Request) {
 	idn := r.URL.Query().Get("content")
 	art := Artist()
-	location := Locations().Index
-	datee := Dates().Index
+	// location := Locations().Index
+	// datee := Dates().Index
+	relat := Relation().Index
 	b := false
 	index := 0
 
@@ -59,14 +60,14 @@ func Card(w http.ResponseWriter, r *http.Request) {
 		return
 	}
 
-	tmpl, err := template.ParseFiles("../1234/frontend/content.html")
+	tmpl, err := template.ParseFiles("../groupie-tracker/frontend/content.html")
 	if err != nil {
 		fmt.Println("Error parsing template:", err)
 		http.Redirect(w, r, "/", http.StatusFound)
 		return
 	}
 
-	data := datas{Artist: art[index], Locations: location[index], Dates: datee[index]}
+	data := datas{Artist: art[index], Relation: relat[index]  }
 
 	err = tmpl.Execute(w, data)
 	if err != nil {
@@ -76,6 +77,6 @@ func Card(w http.ResponseWriter, r *http.Request) {
 
 }
 
-func eror(w http.ResponseWriter, r *http.Request) {
+// func eror(w http.ResponseWriter, r *http.Request) {
 
-}
+// }
