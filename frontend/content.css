@@ -16,14 +16,14 @@ body {
 
 
 .art {
-    margin-top: 60px;
+    margin-top: 15px;
     
     display: flex;
     flex-wrap: wrap;
     justify-content: center;
-    /* width: 85%;
-    max-width: 1300px;
-    height: 85%; */
+    /* width: 85%; */
+    max-width: 85%;
+    /* height: 85%; */
     
     overflow: auto;
     margin-bottom: 60px;
@@ -31,6 +31,22 @@ body {
     border-radius:20px;
     padding: 15px;
     box-sizing: border-box;
+}
+
+.back {
+    margin-top: 55px;
+    background-color: white;
+    padding: 15px;
+    padding-top: 10px;
+    padding-bottom: 10px;
+    border-radius: 10px;
+    box-shadow: 0 8px 16px rgba(0, 0, 0, 0.3);
+    transition: box-shadow 0.3s ease-in-out, transform 0.3s ease-in-out;
+}
+
+.back:hover {
+    box-shadow: 0 8px 16px rgba(30, 255, 0, 0.5);
+    transform: scale(1.05);
 }
 
 .header {
@@ -44,20 +60,12 @@ body {
     
 }
 
-.name {
-    /* margin: 15px; */
-    
-}
-
 
 .relation {
     margin: 15px;
     background-color: white;
     padding: 15px;
     border-radius: 10px;
+    box-shadow: 0 8px 16px rgba(0, 0, 0, 0.3);
 }
 
-.relation:hover {
-    box-shadow: 0 8px 16px rgba(30, 255, 0, 0.5);
-    transform: scale(1.05);
-  }

@@ -12,6 +12,9 @@
         <h1 class="name">{{.Artist.Name}}</h1>
     </div>
 
+    <div class="back" onclick="location.href='/'">
+        <h1 >back</h1>
+    </div>
     <div class="art">
 
         <div class="relation">
@@ -26,7 +29,8 @@
         
 
         <div class="relation">
-            <h1>locations | dates:</h1>
+            
+            <h1><a>locations</a> | <a>dates:</a></h1>
             {{range $city, $dates := .Relation.Locations}}
                 <h2>{{$city}}:</h2>
                 {{range $dates}}
