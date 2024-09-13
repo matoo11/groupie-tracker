@@ -1,7 +1,6 @@
 package hello
 
 import (
-	"fmt"
 	"net/http"
 	"text/template"
 )
@@ -20,13 +19,15 @@ func Asdf(w http.ResponseWriter, r *http.Request) {
 	etmpl, err := template.ParseFiles("../groupie-tracker/frontend/error.html")
 	if err != nil {
 		http.Error(w, "Error 500", http.StatusInternalServerError)
+		return
 	}
 
 	if r.URL.Path != "/" {
-
+		w.WriteHeader(http.StatusNotFound)
 		m := errorPage{ErrorMessage: "Error 404"}
 		errr := etmpl.Execute(w, m)
 		if errr != nil {
+			w.WriteHeader(http.StatusInternalServerError)
 			http.Error(w, "Error 500", http.StatusInternalServerError)
 		}
 		return
@@ -38,11 +39,12 @@ func Asdf(w http.ResponseWriter, r *http.Request) {
 		w.WriteHeader(http.StatusInternalServerError)
 		m := errorPage{ErrorMessage: "Error 500"}
 		errr := etmpl.Execute(w, m)
-		
+
 		if errr != nil {
+			w.WriteHeader(http.StatusInternalServerError)
 			http.Error(w, "Error 500", http.StatusInternalServerError)
 		}
-		
+
 		// fmt.Println("Error parsing template:", err)
 
 		return
@@ -50,9 +52,11 @@ func Asdf(w http.ResponseWriter, r *http.Request) {
 
 	err = tmpl.Execute(w, art)
 	if err != nil {
+		w.WriteHeader(http.StatusInternalServerError)
 		m := errorPage{ErrorMessage: "Error 500"}
 		errr := etmpl.Execute(w, m)
 		if errr != nil {
+			w.WriteHeader(http.StatusInternalServerError)
 			http.Error(w, "Error 500", http.StatusInternalServerError)
 		}
 		// fmt.Println("error exe")
@@ -70,6 +74,7 @@ func Card(w http.ResponseWriter, r *http.Request) {
 
 	etmpl, err := template.ParseFiles("../groupie-tracker/frontend/error.html")
 	if err != nil {
+		w.WriteHeader(http.StatusInternalServerError)
 		http.Error(w, "Error 500", http.StatusInternalServerError)
 	}
 
@@ -85,9 +90,11 @@ func Card(w http.ResponseWriter, r *http.Request) {
 	}
 
 	if !b {
+		w.WriteHeader(http.StatusNotFound)
 		m := errorPage{ErrorMessage: "Error 404"}
 		errr := etmpl.Execute(w, m)
 		if errr != nil {
+			w.WriteHeader(http.StatusInternalServerError)
 			http.Error(w, "Error 500", http.StatusInternalServerError)
 		}
 		// http.Error(w, "content Not found", http.StatusNotFound)
@@ -96,9 +103,11 @@ func Card(w http.ResponseWriter, r *http.Request) {
 
 	tmpl, err := template.ParseFiles("../groupie-tracker/frontend/content.html")
 	if err != nil {
+		w.WriteHeader(http.StatusInternalServerError)
 		m := errorPage{ErrorMessage: "Error 500"}
 		errr := etmpl.Execute(w, m)
 		if errr != nil {
+			w.WriteHeader(http.StatusInternalServerError)
 			http.Error(w, "Error 500", http.StatusInternalServerError)
 		}
 		// fmt.Println("Error parsing template:", err)
@@ -110,9 +119,11 @@ func Card(w http.ResponseWriter, r *http.Request) {
 
 	err = tmpl.Execute(w, data)
 	if err != nil {
+		w.WriteHeader(http.StatusNotFound)
 		m := errorPage{ErrorMessage: "Error 404"}
 		errr := etmpl.Execute(w, m)
 		if errr != nil {
+			w.WriteHeader(http.StatusInternalServerError)
 			http.Error(w, "Error 500", http.StatusInternalServerError)
 		}
 		// fmt.Println("content error")
