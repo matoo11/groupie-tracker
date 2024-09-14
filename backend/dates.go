@@ -9,12 +9,12 @@ import (
 )
 
 type dates struct {
-	Id    int      `json: "id"`
-	Dates []string `json: "dates"`
+	Id    int      `json:"id"`
+	Dates []string `json:"dates"`
 }
 
 type dateshrar struct {
-	Index []dates `json: "index"`
+	Index []dates `json:"index"`
 }
 
 func Dates() dateshrar  {

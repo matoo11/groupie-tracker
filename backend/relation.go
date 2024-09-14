@@ -8,11 +8,8 @@ import (
 	"net/http"
 )
 
-// type relati struct {
-
-// }
 type relatio struct {
-	Id        int                 `json: "id"`
+	Id        int                 `json:"id"`
 	Locations map[string][]string `json:"datesLocations"`
 }
 

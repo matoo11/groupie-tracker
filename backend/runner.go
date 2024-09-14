@@ -6,8 +6,10 @@ import (
 )
 
 type datas struct {
-	Artist   artist
-	Relation relatio
+	Artist    artist
+	Relation  relatio
+	Locations locations
+	Dates     dates
 }
 
 type errorPage struct {
@@ -80,8 +82,8 @@ func Asdf(w http.ResponseWriter, r *http.Request) {
 func Card(w http.ResponseWriter, r *http.Request) {
 	idn := r.URL.Query().Get("content")
 	art := Artist()
-	// location := Locations().Index
-	// datee := Dates().Index
+	location := Locations().Index
+	datee := Dates().Index
 	relat := Relation().Index
 
 	b := false
@@ -137,7 +139,7 @@ func Card(w http.ResponseWriter, r *http.Request) {
 		return
 	}
 
-	data := datas{Artist: art[index], Relation: relat[index]}
+	data := datas{Artist: art[index], Relation: relat[index], Dates: datee[index], Locations: location[index]}
 
 	err = tmpl.Execute(w, data)
 	if err != nil {

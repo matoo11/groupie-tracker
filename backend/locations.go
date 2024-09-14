@@ -9,8 +9,8 @@ import (
 )
 
 type locations struct {
-	Id        int      `json: "id"`
-	Locations []string `json: "locations"`
+	Id        int      `json:"id"`
+	Locations []string `json:"locations"`
 }
 
 type locationResponse struct {

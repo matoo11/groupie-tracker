@@ -9,12 +9,12 @@ import (
 )
 
 type artist struct {
-	Id           int      `json: "id"`
-	Name         string   `json: "name"`
-	Members      []string `json: "members"`
-	Creationdate int      `json: "creationDate"`
-	Image        string   `json: "image"`
-	FirstAlbum string `json: "firstAlbum"`
+	Id           int      `json:"id"`
+	Name         string   `json:"name"`
+	Members      []string `json:"members"`
+	Creationdate int      `json:"creationDate"`
+	Image        string   `json:"image"`
+	FirstAlbum string `json:"firstAlbum"`
 }
 
 func Artist() []artist {

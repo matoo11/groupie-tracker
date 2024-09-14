@@ -37,7 +37,11 @@
 
         <div class="relation">
             
-            <h1><a>locations</a> | <a>dates:</a></h1>
+            <h1>
+                <span title="{{.Locations.Locations}}">locations</span> | 
+                <span title="{{.Dates.Dates}}">dates</span>
+            </h1>
+              
             {{range $city, $dates := .Relation.Locations}}
                 <h2>{{$city}}:</h2>
                 {{range $dates}}
