@@ -14,7 +14,7 @@ type artist struct {
 	Members      []string `json:"members"`
 	Creationdate int      `json:"creationDate"`
 	Image        string   `json:"image"`
-	FirstAlbum string `json:"firstAlbum"`
+	FirstAlbum   string   `json:"firstAlbum"`
 }
 
 func Artist() []artist {
@@ -24,7 +24,7 @@ func Artist() []artist {
 	test, err := http.Get(url)
 
 	if err != nil {
-		fmt.Print("eroor")
+		fmt.Print("Error")
 
 	}
 	defer test.Body.Close()
@@ -38,7 +38,7 @@ func Artist() []artist {
 
 	e := json.Unmarshal(body, &a)
 	if e != nil {
-		fmt.Println("eroor")
+		fmt.Println("Error")
 
 	}
 	return a
