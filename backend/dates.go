@@ -34,7 +34,6 @@ func Dates() dateshrar  {
 	}
 
 	body, err := ioutil.ReadAll(test.Body)
-	// fmt.Println(body)
 
 	e := json.Unmarshal(body, &a)
 	if e != nil {

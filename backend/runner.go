@@ -53,8 +53,6 @@ func Asdf(w http.ResponseWriter, r *http.Request) {
 			http.Error(w, "Error 500", http.StatusInternalServerError)
 		}
 
-		// fmt.Println("Error parsing template:", err)
-
 		return
 	}
 
@@ -73,7 +71,6 @@ func Asdf(w http.ResponseWriter, r *http.Request) {
 
 			http.Error(w, "Error 500", http.StatusInternalServerError)
 		}
-		// fmt.Println("error exe")
 		return
 	}
 
@@ -115,7 +112,7 @@ func Card(w http.ResponseWriter, r *http.Request) {
 			return
 		}
 
-		// http.Error(w, "content Not found", http.StatusNotFound)
+		
 		return
 	}
 
@@ -134,8 +131,6 @@ func Card(w http.ResponseWriter, r *http.Request) {
 
 			http.Error(w, "Error 500", http.StatusInternalServerError)
 		}
-		// fmt.Println("Error parsing template:", err)
-		// http.Redirect(w, r, "/", http.StatusFound)
 		return
 	}
 
@@ -156,7 +151,6 @@ func Card(w http.ResponseWriter, r *http.Request) {
 
 			http.Error(w, "Error 500", http.StatusInternalServerError)
 		}
-		// fmt.Println("content error")
 		return
 	}
 

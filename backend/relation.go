@@ -36,11 +36,10 @@ func Relation() relation {
 	}
 
 	body, err := ioutil.ReadAll(test.Body)
-	// fmt.Println(body)
 
 	e := json.Unmarshal(body, &a)
 	if e != nil {
-		// fmt.Println(body)
+
 		fmt.Println("here")
 		fmt.Println("eroor")
 
